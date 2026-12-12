@@ -1,0 +1,304 @@
+{
+  "info": {
+    "_postman_id": "e7f21486-f9d2-452d-a2ff-1964a4a1a550",
+    "name": "WebApiSample",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60351224",
+    "_collection_link": "https://go.postman.co/collection/60351224-e7f21486-f9d2-452d-a2ff-1964a4a1a550?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Person",
+      "item": [
+        {
+          "name": "Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\" : \"\",\r\n    \"lastName\" : \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Person/PostPerson",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Person",
+                "PostPerson"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Put",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\" : \"\",\r\n    \"firstName\" : \"\",\r\n    \"lastName\" : \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Person/PutPerson",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Person",
+                "PutPerson"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\" : \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Person/DeletePerson",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Person",
+                "DeletePerson"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Person/GetPersonById",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Person",
+                "GetPersonById"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5252/api/Person/GetAllPerson",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Person",
+                "GetAllPerson"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"\",\r\n    \"descriptionRecord\": \"\",\r\n    \"unitPrice\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Product/PostProduct",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Product",
+                "PostProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Put",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": \"\",\r\n    \"title\": \"\",\r\n    \"descriptionRecord\": \"\",\r\n    \"unitPrice\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Product/PutProduct",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Product",
+                "PutProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\" : \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Product/DeleteProduct",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Product",
+                "DeleteProduct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\" : \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5252/api/Product/GetProductById",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Product",
+                "GetProductById"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5252/api/Product/GetAllProduct",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5252",
+              "path": [
+                "api",
+                "Product",
+                "GetAllProduct"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

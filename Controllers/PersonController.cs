@@ -19,10 +19,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- PostPerson() -]
+        #region [- Post() -]
 
-        [HttpPost("PostPerson")]
-        public async Task<IActionResult> PostPerson([FromBody] PostPersonDto postPersonDto)
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] PostPersonDto postPersonDto)
         {
             if (postPersonDto == null || !ModelState.IsValid)
             {
@@ -49,10 +49,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- PutPerson() -]
+        #region [- Put() -]
 
-        [HttpPut("PutPerson")]
-        public async Task<IActionResult> PutPerson([FromBody] PutPersonDto putPersonDto)
+        [HttpPut]
+        public async Task<IActionResult> Put([FromBody] PutPersonDto putPersonDto)
         {
             if (putPersonDto == null || !ModelState.IsValid || putPersonDto.Id == Guid.Empty)
             {
@@ -85,10 +85,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- DeletePerson() -]
+        #region [- Delete() -]
 
-        [HttpDelete("DeletePerson")]
-        public async Task<IActionResult> DeletePerson([FromBody] DeletePersonDto deletePersonDto)
+        [HttpDelete]
+        public async Task<IActionResult> Delete([FromBody] DeletePersonDto deletePersonDto)
         {
             if (deletePersonDto == null || !ModelState.IsValid || deletePersonDto.Id == Guid.Empty)
             {
@@ -121,10 +121,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- GetPersonById() -]
+        #region [- GetById() -]
 
-        [HttpGet("GetPersonById")]
-        public async Task<IActionResult> GetPersonById([FromBody] GetPersonByIdDto getPersonByIdDto)
+        [HttpGet]
+        public async Task<IActionResult> GetById([FromBody] GetPersonByIdDto getPersonByIdDto)
         {
             if (getPersonByIdDto == null || !ModelState.IsValid || getPersonByIdDto.Id == Guid.Empty)
             {
@@ -159,9 +159,9 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- GetAllPerson() -]
-        [HttpGet("GetAllPerson")]
-        public async Task<IActionResult> GetAllPerson()
+        #region [- GetAll() -]
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
         {
             var result = await _personApplicationService.GetAll();
 

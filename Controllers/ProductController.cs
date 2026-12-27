@@ -19,10 +19,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- PostProduct() -]
+        #region [- Post() -]
 
-        [HttpPost("PostProduct")]
-        public async Task<IActionResult> PostProduct([FromBody] PostProductDto postProductDto)
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] PostProductDto postProductDto)
         {
             if (postProductDto == null || !ModelState.IsValid)
             {
@@ -49,10 +49,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- PutProduct() -]
+        #region [- Put() -]
 
-        [HttpPut("PutProduct")]
-        public async Task<IActionResult> PutProduct([FromBody] PutProductDto putProductDto)
+        [HttpPut]
+        public async Task<IActionResult> Put([FromBody] PutProductDto putProductDto)
         {
             if (putProductDto == null || !ModelState.IsValid || putProductDto.Id == Guid.Empty)
             {
@@ -85,10 +85,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- DeleteProduct() -]
+        #region [- Delete() -]
 
-        [HttpDelete("DeleteProduct")]
-        public async Task<IActionResult> DeleteProduct([FromBody] DeleteProductDto deleteProductDto)
+        [HttpDelete]
+        public async Task<IActionResult> Delete([FromBody] DeleteProductDto deleteProductDto)
         {
             if (deleteProductDto == null || !ModelState.IsValid || deleteProductDto.Id == Guid.Empty)
             {
@@ -121,11 +121,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- GetProductById() -]
+        #region [- GetById() -]
 
-        [HttpGet("GetProductById")]
-        public async Task<IActionResult> GetProductById(
-            [FromBody] GetProductByIdDto getProductByIdDto)
+        [HttpGet]
+        public async Task<IActionResult> GetById([FromBody] GetProductByIdDto getProductByIdDto)
         {
             if (getProductByIdDto == null || !ModelState.IsValid || getProductByIdDto.Id == Guid.Empty)
             {
@@ -158,10 +157,10 @@ namespace WebApiSample.Controllers
         }
         #endregion
 
-        #region [- GetAllProduct() -]
+        #region [- GetAll() -]
 
-        [HttpGet("GetAllProduct")]
-        public async Task<IActionResult> GetAllProduct()
+        [HttpGet("GetAll")]
+        public async Task<IActionResult> GetAll()
         {
             var result = await _productApplicationService.GetAll();
 

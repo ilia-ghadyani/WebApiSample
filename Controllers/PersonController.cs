@@ -160,7 +160,7 @@ namespace WebApiSample.Controllers
         #endregion
 
         #region [- GetAll() -]
-        [HttpGet]
+        [HttpGet("GetAll")]
         public async Task<IActionResult> GetAll()
         {
             var result = await _personApplicationService.GetAll();

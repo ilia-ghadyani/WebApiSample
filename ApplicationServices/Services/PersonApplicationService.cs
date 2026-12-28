@@ -44,26 +44,26 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(putPersonDto);
 
-            var getPersonByIdDto = new GetPersonByIdDto()
+            var person = new Person
             {
                 Id = putPersonDto.Id,
             };
-            var person = await _personRepository.SelectPersonById(getPersonByIdDto);
+            var existPerson = await _personRepository.SelectPersonById(person);
 
-            if (person is null)
+            if (existPerson is null)
             {
                 return null;
             }
 
-            person.FirstName = putPersonDto.FirstName;
-            person.LastName = putPersonDto.LastName;
+            existPerson.FirstName = putPersonDto.FirstName;
+            existPerson.LastName = putPersonDto.LastName;
 
-            await _personRepository.Update(person);
+            await _personRepository.Update(existPerson);
 
             var getPersonDto = new GetPersonDto
             {
-                FirstName = person.FirstName,
-                LastName = person.LastName
+                FirstName = existPerson.FirstName,
+                LastName = existPerson.LastName
             };
 
             return getPersonDto;
@@ -75,26 +75,25 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(deletePersonDto);
 
-            var getPersonByIdDto = new GetPersonByIdDto
+            var person = new Person
             {
                 Id = deletePersonDto.Id
             };
 
-            var person = await _personRepository.SelectPersonById(getPersonByIdDto);
+            var existPerson = await _personRepository.SelectPersonById(person);
 
-            if (person is null)
+            if (existPerson is null)
             {
                 return null;
             }
 
+            await _personRepository.Delete(existPerson);
+
             var getPersonDto = new GetPersonDto
             {
-                FirstName = person.FirstName,
-                LastName = person.LastName
+                FirstName = existPerson.FirstName,
+                LastName = existPerson.LastName
             };
-
-            await _personRepository.Delete(person);
-
             return getPersonDto;
         }
         #endregion
@@ -104,20 +103,24 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(getPersonByIdDto);
 
-            var person = await _personRepository.SelectPersonById(getPersonByIdDto);
+            var person = new Person
+            {
+                Id = getPersonByIdDto.Id
+            };
+            var existPerson = await _personRepository.SelectPersonById(person);
 
-            if (person is null)
+            if (existPerson is null)
             {
                 return null;
             }
 
             var getPersonDto = new GetPersonDto
             {
-                FirstName = person.FirstName,
-                LastName = person.LastName
+                FirstName = existPerson.FirstName,
+                LastName = existPerson.LastName
             };
             return getPersonDto;
-        } 
+        }
         #endregion
 
         #region [- GetAllPerson() -]

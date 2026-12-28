@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WebApiSample.ApplicationServices.Dtos.ProductDtos;
 using WebApiSample.Models.DomainModels.ProductAggregates;
 using WebApiSample.Models.Services.Contracts;
 
@@ -53,14 +52,14 @@ namespace WebApiSample.Models.Services.Repositories
         #endregion
 
         #region [- SelectProductById() -]
-        public async Task<Product?> SelectProductById(GetProductByIdDto getProductByIdDto)
+        public async Task<Product?> SelectProductById(Product product)
         {
-            ArgumentNullException.ThrowIfNull(getProductByIdDto);
+            ArgumentNullException.ThrowIfNull(product);
 
             try
             {
-                var Product = await _projectDbContext.Product.FindAsync(getProductByIdDto.Id);
-                return Product;
+                var existProduct = await _projectDbContext.Product.FindAsync(product.Id);
+                return existProduct;
             }
             catch (Exception)
             {

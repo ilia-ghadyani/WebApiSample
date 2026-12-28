@@ -16,7 +16,7 @@ namespace WebApiSample.ApplicationServices.Dtos.ProductDtos
         public string DescriptionRecord { get; set; }
 
         [Required]
-        [Range(0.01, 1000000)]
+        [Range(typeof(decimal), "0.01", "999999999")]
         public decimal UnitPrice { get; set; }
     }
 }

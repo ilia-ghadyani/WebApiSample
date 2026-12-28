@@ -44,28 +44,27 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(putProductDto);
 
-            var getProductByIdDto = new GetProductByIdDto
+            var product = new Product
             {
                 Id = putProductDto.Id,
             };
-            var product = await _productRepository.SelectProductById(getProductByIdDto);
+            var existProduct = await _productRepository.SelectProductById(product);
 
-            if (product is null)
+            if (existProduct is null)
             {
                 return null;
             }
+            existProduct.Title = putProductDto.Title;
+            existProduct.DescriptionRecord = putProductDto.DescriptionRecord;
+            existProduct.UnitPrice = putProductDto.UnitPrice;
 
-            product.Title = putProductDto.Title;
-            product.DescriptionRecord = putProductDto.DescriptionRecord;
-            product.UnitPrice = putProductDto.UnitPrice;
-
-            await _productRepository.Update(product);
+            await _productRepository.Update(existProduct);
 
             var getProductDto = new GetProductDto
             {
-                Title = product.Title,
-                DescriptionRecord = product.DescriptionRecord,
-                UnitPrice = product.UnitPrice,
+                Title = existProduct.Title,
+                DescriptionRecord = existProduct.DescriptionRecord,
+                UnitPrice = existProduct.UnitPrice,
             };
             return getProductDto;
         }
@@ -76,26 +75,24 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(deleteProductDto);
 
-            var getProductByIdDto = new GetProductByIdDto
+            var product = new Product
             {
                 Id = deleteProductDto.Id,
             };
-            var product = await _productRepository.SelectProductById(getProductByIdDto);
+            var existProduct = await _productRepository.SelectProductById(product);
 
-            if (product is null)
+            if (existProduct is null)
             {
                 return null;
             }
+            await _productRepository.Delete(existProduct);
 
             var getProductDto = new GetProductDto
             {
-                Title = product.Title,
-                DescriptionRecord = product.DescriptionRecord,
-                UnitPrice = product.UnitPrice,
+                Title = existProduct.Title,
+                DescriptionRecord = existProduct.DescriptionRecord,
+                UnitPrice = existProduct.UnitPrice,
             };
-
-            await _productRepository.Delete(product);
-
             return getProductDto;
         }
         #endregion
@@ -105,18 +102,23 @@ namespace WebApiSample.ApplicationServices.Services
         {
             ArgumentNullException.ThrowIfNull(getProductByIdDto);
 
-            var product = await _productRepository.SelectProductById(getProductByIdDto);
+            var product = new Product
+            {
+                Id = getProductByIdDto.Id,
+            };
 
-            if (product is null)
+            var existProduct = await _productRepository.SelectProductById(product);
+
+            if (existProduct is null)
             {
                 return null;
             }
 
             var getProductDto = new GetProductDto
             {
-                Title = product.Title,
-                DescriptionRecord = product.DescriptionRecord,
-                UnitPrice = product.UnitPrice
+                Title = existProduct.Title,
+                DescriptionRecord = existProduct.DescriptionRecord,
+                UnitPrice = existProduct.UnitPrice
             };
             return getProductDto;
         }

@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WebApiSample.ApplicationServices.Dtos.PersonDtos;
 using WebApiSample.Models.DomainModels.PersonAggregates;
 using WebApiSample.Models.Services.Contracts;
 
@@ -28,7 +27,7 @@ namespace WebApiSample.Models.Services.Repositories
             }
             catch (Exception)
             {
-              
+
                 throw;
             }
         }
@@ -52,25 +51,6 @@ namespace WebApiSample.Models.Services.Repositories
         }
         #endregion
 
-        #region [- SelectPersonById() -]
-        public async Task<Person?> SelectPersonById(GetPersonByIdDto getPersonByIdDto)
-        {
-            ArgumentNullException.ThrowIfNull(getPersonByIdDto);
-
-            try
-            {
-                var person = await _projectDbContext.Person.FindAsync(getPersonByIdDto.Id);
-                return person;
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-
-        }
-        #endregion
-
         #region [- Delete() -]
         public async Task Delete(Person person)
         {
@@ -88,6 +68,26 @@ namespace WebApiSample.Models.Services.Repositories
             }
         }
         #endregion
+
+        #region [- SelectPersonById() -]
+        public async Task<Person?> SelectPersonById(Person person)
+        {
+            ArgumentNullException.ThrowIfNull(person);
+
+            try
+            {
+                var existPerson = await _projectDbContext.Person.FindAsync(person.Id);
+                return existPerson;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+        }
+        #endregion
+
 
         #region [- SelectAll() -]
         public async Task<List<Person>> SelectAll()

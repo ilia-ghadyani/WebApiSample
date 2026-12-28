@@ -7,7 +7,7 @@ namespace WebApiSample.Models.Services.Contracts
     {
         Task Insert(Person person);
         Task Update(Person person);
-        Task<Person?> SelectPersonById(GetPersonByIdDto getPersonByIdDto);
+        Task<Person?> SelectPersonById(Person person);
         Task Delete(Person person);
         Task<List<Person>> SelectAll();
     }

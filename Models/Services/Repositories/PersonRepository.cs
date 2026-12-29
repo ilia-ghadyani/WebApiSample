@@ -18,8 +18,6 @@ namespace WebApiSample.Models.Services.Repositories
         #region [- Insert() -]
         public async Task Insert(Person person)
         {
-            ArgumentNullException.ThrowIfNull(person);
-
             try
             {
                 _projectDbContext.Add(person);
@@ -36,8 +34,6 @@ namespace WebApiSample.Models.Services.Repositories
         #region [- Update() -]
         public async Task Update(Person person)
         {
-            ArgumentNullException.ThrowIfNull(person);
-
             try
             {
                 _projectDbContext.Update(person);
@@ -54,8 +50,6 @@ namespace WebApiSample.Models.Services.Repositories
         #region [- Delete() -]
         public async Task Delete(Person person)
         {
-            ArgumentNullException.ThrowIfNull(person);
-
             try
             {
                 _projectDbContext.Remove(person);
@@ -72,8 +66,6 @@ namespace WebApiSample.Models.Services.Repositories
         #region [- SelectPersonById() -]
         public async Task<Person?> SelectPersonById(Person person)
         {
-            ArgumentNullException.ThrowIfNull(person);
-
             try
             {
                 var existPerson = await _projectDbContext.Person.FindAsync(person.Id);

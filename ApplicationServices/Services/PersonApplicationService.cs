@@ -19,8 +19,6 @@ namespace WebApiSample.ApplicationServices.Services
         #region [- Post() -]
         public async Task<GetPersonDto> Post(PostPersonDto postPersonDto)
         {
-            ArgumentNullException.ThrowIfNull(postPersonDto);
-
             var person = new Person
             {
                 FirstName = postPersonDto.FirstName,
@@ -42,8 +40,6 @@ namespace WebApiSample.ApplicationServices.Services
         #region [- Put() -]
         public async Task<GetPersonDto?> Put(PutPersonDto putPersonDto)
         {
-            ArgumentNullException.ThrowIfNull(putPersonDto);
-
             var person = new Person
             {
                 Id = putPersonDto.Id,
@@ -73,8 +69,6 @@ namespace WebApiSample.ApplicationServices.Services
         #region [- Delete() -]
         public async Task<GetPersonDto?> Delete(DeletePersonDto deletePersonDto)
         {
-            ArgumentNullException.ThrowIfNull(deletePersonDto);
-
             var person = new Person
             {
                 Id = deletePersonDto.Id
@@ -101,8 +95,6 @@ namespace WebApiSample.ApplicationServices.Services
         #region [- GetById() -]
         public async Task<GetPersonDto?> GetById(GetPersonByIdDto getPersonByIdDto)
         {
-            ArgumentNullException.ThrowIfNull(getPersonByIdDto);
-
             var person = new Person
             {
                 Id = getPersonByIdDto.Id
